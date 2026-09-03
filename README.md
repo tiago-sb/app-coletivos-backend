@@ -1,14 +1,17 @@
-# Aplicação Coletivos (Backend)
-
-Repositório dos **Coletivos**! Este projeto é um sistema de gerenciamento abrangente voltado para a administração de coletivos, grupos estudantis e organizações independentes. Ele oferece uma infraestrutura robusta para gerenciar membros, eventos, publicações, finanças e reservas de agenda, centralizando toda a operação da organização em uma única API.
+<div align="center">
+  
+<h1> Aplicação Coletivos (Backend)</h1>
+Repositório dos Coletivos! Este projeto é um sistema de gerenciamento abrangente voltado para a administração de coletivos, grupos estudantis e organizações independentes. Ele oferece uma infraestrutura robusta para gerenciar membros, eventos, publicações, finanças e reservas de agenda, centralizando toda a operação da organização em uma única API.
 Sendo estruturado como uma API RESTful completa, o sistema atende desde o controle de permissões e papéis (Role-Based Access Control) até o gerenciamento de linha do tempo histórica e denúncias.
+</div>
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
-
-A aplicação foi construída utilizando as melhores e mais modernas práticas do ecossistema Java, focando em desempenho, segurança e manutenibilidade.
-
+<div align="center">
+<b style="margin-bottom: 20px;">Tecnologias Utilizadas</b>
+<br/>
+</div>
+<br/>
 <div align="center">
   <img src="https://img.shields.io/badge/Java_26-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 26" />
   <img src="https://img.shields.io/badge/Spring_Boot_4.1.1-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white" alt="Spring Boot 4.1.1" />
