@@ -25,3 +25,20 @@ Sendo estruturado como uma API RESTful completa, o sistema atende desde o contro
 </div>
 
 ---
+<div align="center">
+<b style="margin-bottom: 20px;">Estrutura do Projeto</b>
+
+</div>
+<br/>
+
+```
+src/main/java/br/com/coletivos/
+│
+├── core/                               # Núcleo e configurações transversais
+│   ├── config/                         # CorsConfig, SecurityConfig, 
+│   ├── security/                       # JwtAuthenticationFilter, JwtService
+│   └── exception/                      # GlobalExceptionHandler e exceções 
+├── auth/                               # Módulo de Autenticação
+├── member/                             # Módulo de Membros (/api/membros)
+├── hello/                              # Módulo com apenas um Hello world   
+```
