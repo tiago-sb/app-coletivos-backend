@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -79,5 +80,17 @@ public class MembroController {
   public ResponseEntity<Void> desativar(@PathVariable UUID id) {
     membroService.desativar(id);
     return ResponseEntity.noContent().build();
+  }
+
+  @PutMapping("/{id}")
+  @Operation(summary = "Atualizar membro", description = "Atualiza os dados de um membro existente pelo ID.")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Membro atualizado com sucesso"),
+    @ApiResponse(responseCode = "400", description = "Requisição inválida"),
+    @ApiResponse(responseCode = "404", description = "Membro não encontrado")
+  })
+  public ResponseEntity<Membro> atualizar(@PathVariable UUID id, @RequestBody Membro membro) {
+    Membro membroAtualizado = membroService.atualizar(id, membro);
+    return ResponseEntity.ok(membroAtualizado);
   }
 }

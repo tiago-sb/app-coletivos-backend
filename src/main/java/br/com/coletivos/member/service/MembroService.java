@@ -47,4 +47,21 @@ public class MembroService {
     membro.setStatusAtivoInativo(StatusAtivoInativo.INATIVO); // Ajuste conforme os valores do seu Enum
     membroRepository.save(membro);
   }
+
+  public Membro atualizar(UUID id, Membro membroAtualizado) {
+    var membroExistente = buscarPorId(id);
+    
+    membroExistente.setNome(membroAtualizado.getNome());
+    membroExistente.setMatricula(membroAtualizado.getMatricula());
+    membroExistente.setCpf(membroAtualizado.getCpf());
+    membroExistente.setEmail(membroAtualizado.getEmail());
+    membroExistente.setStatusAtivoInativo(membroAtualizado.getStatusAtivoInativo());
+
+    // Atualiza e criptografa a senha apenas se uma nova senha foi enviada
+    if (membroAtualizado.getSenha() != null && !membroAtualizado.getSenha().trim().isEmpty()) {
+        membroExistente.setSenha(passwordEncoder.encode(membroAtualizado.getSenha()));
+    }
+
+    return membroRepository.save(membroExistente);
+  }
 }
