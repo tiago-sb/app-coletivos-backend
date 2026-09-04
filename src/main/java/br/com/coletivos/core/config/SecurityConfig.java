@@ -25,7 +25,15 @@ public class SecurityConfig {
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.formLogin(form -> form.disable()).httpBasic(basic -> basic.disable())
 				.authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/api/teste/publico", "/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
+                    .requestMatchers(
+											"/api/auth/login",
+											"/api/auth/refresh",
+											"/api/membros",
+											"/api/teste/publico", 
+											"/swagger-ui/**", 
+											"/v3/api-docs/**", 
+											"/swagger-ui.html")
+										.permitAll()
                     .anyRequest().authenticated()
                 )
 				.build();

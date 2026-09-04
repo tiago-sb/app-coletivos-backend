@@ -79,10 +79,10 @@
 
 ## 2.4 Permissões — `group/term/permission/`
 
-* [ ] Criar entidade `Permission`
-* [ ] Criar repository
-* [ ] Criar service
-* [ ] Criar controller
+* [X] Criar entidade `Permission`
+* [X] Criar repository
+* [X] Criar service
+* [X] Criar controller
 * [ ] Criar permissão
 * [ ] Associar permissão a papel
 * [ ] Remover permissão de papel
