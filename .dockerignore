@@ -1,0 +1,26 @@
+# Repositório Git
+.git
+.gitignore
+
+# Artefatos compilados localmente pelo Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*pom.xml.releaseBackup
+*pom.xml.versionsBackup
+
+# Configurações de IDEs (VS Code, IntelliJ, Eclipse)
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Arquivos de log e temporários
+*.log
+*.tmp
+
+# Arquivos de infraestrutura (opcional ignorar o próprio Dockerfile)
+Dockerfile
+docker-compose.yml
+.dockerignore

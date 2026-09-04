@@ -4,18 +4,18 @@
 
 ### 1.1 Projeto
 
-* [ ] Configurar projeto Spring Boot
-* [ ] Configurar Java 26
-* [ ] Configurar Maven
-* [ ] Configurar variáveis de ambiente
-* [ ] Configurar Docker e Docker Compose
-* [ ] Configurar PostgreSQL
-* [ ] Configurar conexão com banco de dados
+* [X] Configurar projeto Spring Boot
+* [X] Configurar Java 26
+* [X] Configurar Maven
+* [X] Configurar variáveis de ambiente
+* [X] Configurar Docker e Docker Compose
+* [X] Configurar PostgreSQL
+* [X] Configurar conexão com banco de dados
 
 ### 1.2 Banco de dados
 
-* [ ] Configurar Spring Data JPA
-* [ ] Configurar Flyway
+* [X] Configurar Spring Data JPA
+* [X] Configurar Flyway
 * [ ] Criar estrutura inicial de migrations
 * [ ] Definir estratégia de UUID
 * [ ] Criar migration das tabelas
