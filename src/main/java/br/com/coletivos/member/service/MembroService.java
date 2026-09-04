@@ -21,6 +21,10 @@ public class MembroService {
   }
 
   public Membro salvar(Membro membro) {
+    if (membro.getMembroId() == null) {
+      membro.setMembroId(UUID.randomUUID());
+    }
+
     if (membro.getSenha() != null && !membro.getSenha().trim().isEmpty()) {
       var senhaCriptografada = passwordEncoder.encode(membro.getSenha());
       membro.setSenha(senhaCriptografada);
