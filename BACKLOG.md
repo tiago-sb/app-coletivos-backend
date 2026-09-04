@@ -37,11 +37,11 @@
 
 ## 2.1 Membros — `member/`
 
-* [ ] Criar entidade `Member`
-* [ ] Criar repository
+* [X] Criar entidade `Member`
+* [X] Criar repository
 * [ ] Criar DTOs
-* [ ] Criar service
-* [ ] Criar controller
+* [X] Criar service
+* [X] Criar controller
 * [ ] Cadastrar membro
 * [ ] Consultar membro
 * [ ] Atualizar membro
@@ -68,10 +68,10 @@
 
 ## 2.3 Papéis — `group/term/paper/`
 
-* [ ] Criar entidade `Paper`
-* [ ] Criar repository
-* [ ] Criar service
-* [ ] Criar controller
+* [X] Criar entidade `Paper`
+* [X] Criar repository
+* [X] Criar service
+* [X] Criar controller
 * [ ] Criar papel
 * [ ] Editar papel
 * [ ] Excluir/desativar papel
