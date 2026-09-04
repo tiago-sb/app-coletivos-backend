@@ -5,6 +5,8 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
+import br.com.coletivos.common.model.StatusAtivoInativo;
 import br.com.coletivos.member.model.Membro;
 import br.com.coletivos.member.repository.MembroRepository;
 
@@ -38,5 +40,11 @@ public class MembroService {
 
   public void deletar(UUID id) {
     membroRepository.deleteById(id);
+  }
+
+  public void desativar(UUID id) {
+    var membro = buscarPorId(id);
+    membro.setStatusAtivoInativo(StatusAtivoInativo.INATIVO); // Ajuste conforme os valores do seu Enum
+    membroRepository.save(membro);
   }
 }

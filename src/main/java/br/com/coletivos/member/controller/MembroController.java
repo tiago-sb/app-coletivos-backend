@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -66,6 +67,17 @@ public class MembroController {
   })
   public ResponseEntity<Void> deletar(@PathVariable UUID id) {
     membroService.deletar(id);
+    return ResponseEntity.noContent().build();
+  }
+
+  @PatchMapping("/{id}/desativar")
+  @Operation(summary = "Desativar membro", description = "Altera o status de um membro específico para inativo.")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "204", description = "Membro desativado com sucesso"),
+    @ApiResponse(responseCode = "404", description = "Membro não encontrado")
+  })
+  public ResponseEntity<Void> desativar(@PathVariable UUID id) {
+    membroService.desativar(id);
     return ResponseEntity.noContent().build();
   }
 }
