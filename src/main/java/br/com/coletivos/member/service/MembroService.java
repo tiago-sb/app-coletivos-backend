@@ -1,0 +1,42 @@
+package br.com.coletivos.member.service;
+
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import br.com.coletivos.member.model.Membro;
+import br.com.coletivos.member.repository.MembroRepository;
+
+@Service
+public class MembroService {
+  private final MembroRepository membroRepository;
+  private final PasswordEncoder passwordEncoder;
+
+  public MembroService(MembroRepository membroRepository, PasswordEncoder passwordEncoder) {
+    this.membroRepository = membroRepository;
+    this.passwordEncoder = passwordEncoder;
+  }
+
+  public Membro salvar(Membro membro) {
+    if (membro.getSenha() != null && !membro.getSenha().trim().isEmpty()) {
+      var senhaCriptografada = passwordEncoder.encode(membro.getSenha());
+      membro.setSenha(senhaCriptografada);
+    }
+
+    return membroRepository.save(membro);
+  }
+
+  public List<Membro> listarTodos() {
+    return membroRepository.findAll();
+  }
+
+  public Membro buscarPorId(UUID id) {
+    return membroRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Membro não encontrado"));
+  }
+
+  public void deletar(UUID id) {
+    membroRepository.deleteById(id);
+  }
+}

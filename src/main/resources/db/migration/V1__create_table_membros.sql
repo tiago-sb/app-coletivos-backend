@@ -1,0 +1,9 @@
+CREATE TABLE membros (
+  membro_id UUID PRIMARY KEY,
+  nome VARCHAR(255) NOT NULL,
+  matricula VARCHAR(255) NOT NULL UNIQUE,
+  cpf VARCHAR(14) NOT NULL UNIQUE,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  senha VARCHAR(255) NOT NULL,
+  status_ativo_inativo VARCHAR(50) NOT NULL
+);

@@ -10,12 +10,12 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/api/teste")
+@RequestMapping("/api/hello-world")
 @Tag(name = "Hello World", description = "Endpoints de teste da API e verificação de segurança")
 public class HelloController {
-    @GetMapping("/publico")
-    @Operation(summary = "Endpoint público", description = "Disponível para qualquer usuário sem autenticação")
-    public ResponseEntity<String> helloPublico() {
-        return ResponseEntity.ok("Hello World Público! A API está no ar e funcionando.");
-    }
+  @GetMapping("/publico")
+  @Operation(summary = "Endpoint público", description = "Disponível para qualquer usuário sem autenticação")
+  public ResponseEntity<String> helloPublico() {
+    return ResponseEntity.ok("Hello World Público! A API está no ar e funcionando.");
+  }
 }
