@@ -40,5 +40,7 @@ src/main/java/br/com/coletivos/
 │   └── exception/                      # GlobalExceptionHandler e exceções 
 ├── auth/                               # Módulo de Autenticação
 ├── member/                             # Módulo de Membros (/api/membros)
-├── hello/                              # Módulo com apenas um Hello world   
+├── hello/                              # Módulo com apenas um Hello world
+├── paper/                              # Módulo de Papeis de membros
+├── permission/                         # Módulo de Permissões de Papeis de membros
 ```
