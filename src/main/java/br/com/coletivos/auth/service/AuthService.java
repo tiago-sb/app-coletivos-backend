@@ -18,7 +18,7 @@ public class AuthService {
   private final MembroRepository membroRepository;
 
   public AuthService(AuthenticationManager authenticationManager, JwtService jwtService,
-      MembroRepository membroRepository) {
+    MembroRepository membroRepository) {
     this.authenticationManager = authenticationManager;
     this.jwtService = jwtService;
     this.membroRepository = membroRepository;
