@@ -36,11 +36,13 @@ src/main/java/br/com/coletivos/
 │
 ├── core/                               # Núcleo e configurações transversais
 │   ├── config/                         # CorsConfig, SecurityConfig, 
-│   ├── security/                       # JwtAuthenticationFilter, JwtService
+│   ├── security/                       # JwtAuthenticationFilter, jwtService
 │   └── exception/                      # GlobalExceptionHandler e exceções 
-├── auth/                               # Módulo de Autenticação
-├── member/                             # Módulo de Membros (/api/membros)
-├── hello/                              # Módulo com apenas um Hello world
-├── paper/                              # Módulo de Papeis de membros
-├── permission/                         # Módulo de Permissões de Papeis de membros
+├── auth/                               # Módulo de autenticação
+├── member/                             # Módulo de membros (/api/membros)
+├── hello/                              # Módulo com apenas um hello world
+├── paper/                              # Módulo de papeis de membros
+├── permission/                         # Módulo de permissões de papeis de membros
+├── collective/                         # Módulo do gerenciamento da entidade coletivo
+├── group/                              # Módulo do gerenciamento dos grupos dentro de coletivos
 ```
