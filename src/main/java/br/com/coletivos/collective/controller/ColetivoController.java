@@ -32,8 +32,8 @@ public class ColetivoController {
   @GetMapping("/{id}")
   @Operation(summary = "Buscar coletivo por ID", description = "Retorna os dados de um coletivo específico pelo UUID.")
   @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "Coletivo encontrado"),
-    @ApiResponse(responseCode = "404", description = "Coletivo não encontrado")
+      @ApiResponse(responseCode = "200", description = "Coletivo encontrado"),
+      @ApiResponse(responseCode = "404", description = "Coletivo não encontrado")
   })
   public ResponseEntity<Coletivo> buscarPorId(@PathVariable UUID id) {
     return ResponseEntity.ok(coletivoService.buscarPorId(id));
@@ -55,11 +55,11 @@ public class ColetivoController {
     return ResponseEntity.ok(coletivoAtualizado);
   }
 
-  @DeleteMapping("/{id}")
-  @Operation(summary = "Remover coletivo", description = "Exclui um coletivo do sistema pelo UUID.")
-  @ApiResponse(responseCode = "204", description = "Coletivo removido com sucesso")
-  public ResponseEntity<Void> deletar(@PathVariable UUID id) {
-    coletivoService.deletar(id);
+  @PatchMapping("/{id}/inativar")
+  @Operation(summary = "Inativar coletivo", description = "Realiza a exclusão lógica do coletivo, alterando o status para INATIVO e preenchendo a data fim.")
+  @ApiResponse(responseCode = "204", description = "Coletivo inativado com sucesso")
+  public ResponseEntity<Void> inativar(@PathVariable UUID id) {
+    coletivoService.inativar(id);
     return ResponseEntity.noContent().build();
   }
 }

@@ -48,7 +48,8 @@ public class MembroService {
 
   public void desativar(UUID id) {
     var membro = buscarPorId(id);
-    membro.setStatusAtivoInativo(StatusAtivoInativo.INATIVO); // Ajuste conforme os valores do seu Enum
+    membro.setStatusAtivoInativo(StatusAtivoInativo.INATIVO);
+    
     membroRepository.save(membro);
   }
 

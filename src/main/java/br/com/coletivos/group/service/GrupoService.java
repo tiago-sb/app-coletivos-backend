@@ -1,6 +1,7 @@
 package br.com.coletivos.group.service;
 
 import br.com.coletivos.collective.service.ColetivoService;
+import br.com.coletivos.common.model.StatusAtivoInativo;
 import br.com.coletivos.group.dto.GrupoDto;
 import br.com.coletivos.group.model.Grupo;
 import br.com.coletivos.group.repository.GrupoRepository;
@@ -64,8 +65,10 @@ public class GrupoService {
     return grupoRepository.save(grupo);
   }
 
-  public void deletar(UUID id) {
+  public void inativar(UUID id) {
     var grupo = buscarPorId(id);
-    grupoRepository.delete(grupo);
+    grupo.setStatusAtivoInativo(StatusAtivoInativo.INATIVO);
+    
+    grupoRepository.save(grupo);
   }
 }

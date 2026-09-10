@@ -61,11 +61,11 @@ public class GrupoController {
     return ResponseEntity.ok(grupoAtualizado);
   }
 
-  @DeleteMapping("/{id}")
-  @Operation(summary = "Remover grupo", description = "Exclui um grupo do sistema pelo UUID.")
-  @ApiResponse(responseCode = "204", description = "Grupo removido com sucesso")
-  public ResponseEntity<Void> deletar(@PathVariable UUID id) {
-    grupoService.deletar(id);
+  @PatchMapping("/{id}/inativar")
+  @Operation(summary = "Inativar grupo", description = "Realiza a exclusão lógica do grupo, alterando o status para INATIVO.")
+  @ApiResponse(responseCode = "204", description = "Grupo inativado com sucesso")
+  public ResponseEntity<Void> inativar(@PathVariable UUID id) {
+    grupoService.inativar(id);
     return ResponseEntity.noContent().build();
   }
 }
