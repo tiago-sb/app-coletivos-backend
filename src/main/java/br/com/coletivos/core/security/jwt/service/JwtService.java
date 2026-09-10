@@ -25,10 +25,10 @@ public class JwtService {
       var algorithm = Algorithm.HMAC256(secret);
 
       return JWT.create()
-          .withIssuer("coletivos-backend")
-          .withSubject(usuario.getUsername())
-          .withExpiresAt(dataExpiracao())
-          .sign(algorithm);
+        .withIssuer("coletivos-backend")
+        .withSubject(usuario.getUsername())
+        .withExpiresAt(dataExpiracao())
+        .sign(algorithm);
 
     } catch (JWTCreationException exception) {
       throw new RuntimeException("Erro ao Gerar o Token.", exception);
@@ -40,10 +40,10 @@ public class JwtService {
       var algorithm = Algorithm.HMAC256(secret);
 
       return JWT.create()
-          .withIssuer("coletivos-backend")
-          .withSubject(usuario.getUsername())
-          .withExpiresAt(Instant.now().plusSeconds(604800)) // 7 dias em segundos
-          .sign(algorithm);
+        .withIssuer("coletivos-backend")
+        .withSubject(usuario.getUsername())
+        .withExpiresAt(Instant.now().plusSeconds(604800)) // 7 dias em segundos
+        .sign(algorithm);
 
     } catch (JWTCreationException exception) {
       throw new RuntimeException("Erro ao Gerar o Refresh Token.", exception);
@@ -55,10 +55,10 @@ public class JwtService {
       var algorithm = Algorithm.HMAC256(secret);
 
       return JWT.require(algorithm)
-          .withIssuer("coletivos-backend")
-          .build()
-          .verify(token)
-          .getSubject();
+        .withIssuer("coletivos-backend")
+        .build()
+        .verify(token)
+        .getSubject();
     } catch (JWTVerificationException exception) {
       throw new RuntimeException("Token Inválido ou Expirado.", exception);
     }
@@ -66,7 +66,7 @@ public class JwtService {
 
   private Instant dataExpiracao() {
     return LocalDateTime.now()
-        .plusHours(2)
-        .toInstant(ZoneOffset.of("-03:00"));
+      .plusHours(2)
+      .toInstant(ZoneOffset.of("-03:00"));
   }
 }
