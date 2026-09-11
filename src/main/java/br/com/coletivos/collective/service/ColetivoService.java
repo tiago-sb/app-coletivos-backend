@@ -29,7 +29,6 @@ public class ColetivoService {
   public Coletivo criar(ColetivoDto dto) {
     var coletivo = new Coletivo();
 
-    coletivo.setId(UUID.randomUUID());
     coletivo.setNome(dto.nome());
     coletivo.setDescricao(dto.descricao());
     coletivo.setDataInicio(dto.dataInicio());

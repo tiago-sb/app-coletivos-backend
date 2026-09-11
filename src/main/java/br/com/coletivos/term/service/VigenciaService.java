@@ -49,7 +49,7 @@ public class VigenciaService {
         .orElseThrow(() -> new RuntimeException("Papel não encontrado com o ID: " + dto.papelId()));
 
     var vigencia = new Vigencia();
-    vigencia.setId(UUID.randomUUID());
+    
     vigencia.setVinculo(vinculo);
     vigencia.setPapel(papel);
     vigencia.setDataInicio(dto.dataInicio());

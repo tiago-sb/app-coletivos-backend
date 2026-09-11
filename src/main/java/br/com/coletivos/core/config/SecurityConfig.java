@@ -11,14 +11,24 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import br.com.coletivos.core.security.jwt.config.JwtAuthenticationFilter;
+
 import org.springframework.security.config.Customizer;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-  @Bean
+  private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+	public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+		this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+	}
+	
+	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-    return http
+		return http
 			.cors(Customizer.withDefaults())
 			.csrf(csrf -> csrf.disable())
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -29,15 +39,15 @@ public class SecurityConfig {
 					"/api/auth/login",
 					"/api/auth/refresh",
 					"/api/membros",
-					"/api/teste/publico", 
+					"/api/teste/publico",
 					"/api/hello-world/publico",
-					"/swagger-ui/**", 
-					"/v3/api-docs/**", 
+					"/swagger-ui/**",
+					"/v3/api-docs/**",
 					"/swagger-ui.html"
-				)
-				.permitAll()
+				).permitAll()
 				.anyRequest().authenticated()
 			)
+			.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
 			.build();
 	}
 

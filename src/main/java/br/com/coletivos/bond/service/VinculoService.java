@@ -49,7 +49,7 @@ public class VinculoService {
     var grupo = grupoService.buscarPorId(dto.grupoId());
 
     var vinculo = new Vinculo();
-    vinculo.setId(UUID.randomUUID());
+    
     vinculo.setMembro(membro);
     vinculo.setGrupo(grupo);
     vinculo.setDataInicio(dto.dataInicio());

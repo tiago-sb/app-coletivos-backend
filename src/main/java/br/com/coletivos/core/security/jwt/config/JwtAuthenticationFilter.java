@@ -47,7 +47,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         var userDetails = new User(
             membro.getEmail(),
             membro.getSenha(),
-            List.of(new SimpleGrantedAuthority("ROLE_USER")) // Temporário
+            List.of(new SimpleGrantedAuthority("ROLE_USER"))
         );
 
         var authentication = new UsernamePasswordAuthenticationToken(
