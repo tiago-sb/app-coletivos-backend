@@ -8,7 +8,6 @@ public record MembroLogadoDto(
   String nome,
   String email,
   String matricula,
-  List<GrupoResumoDto> grupos,
-  List<String> papeis,
-  List<String> permissoes
+  List<FiliacaoResumoDto> filiacoes,
+  List<VinculoDetalhadoDto> vinculos
 ) {}

@@ -48,7 +48,6 @@ public class FiliacaoService {
 
     var filiacao = new Filiacao();
     
-    filiacao.setId(UUID.randomUUID());
     filiacao.setMembro(membro);
     filiacao.setColetivo(coletivo);
     filiacao.setDataEntrada(dto.dataEntrada());
