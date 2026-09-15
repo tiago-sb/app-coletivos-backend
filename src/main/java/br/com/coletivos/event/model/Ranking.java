@@ -3,7 +3,6 @@ package br.com.coletivos.event.model;
 import java.util.List;
 import java.util.UUID;
 
-import br.com.coletivos.common.model.ItemRanking;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

@@ -8,6 +8,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
 
 import lombok.AllArgsConstructor;
@@ -23,6 +24,7 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder 
 @Entity 
 @Table(name = "competicao")
+@PrimaryKeyJoinColumn(name = "evento_id")
 public class Competicao extends Event {
   @Enumerated(EnumType.STRING)
   @Column(name = "tipo_competicao")
