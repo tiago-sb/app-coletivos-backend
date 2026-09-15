@@ -1,6 +1,5 @@
 package br.com.coletivos.auth.service;
 
-import br.com.coletivos.affiliation.model.Filiacao;
 import br.com.coletivos.affiliation.repository.FiliacaoRepository;
 import br.com.coletivos.auth.dto.FiliacaoResumoDto;
 import br.com.coletivos.auth.dto.LoginRequestDto;
@@ -10,10 +9,9 @@ import br.com.coletivos.auth.dto.TokenResponseDto;
 import br.com.coletivos.auth.dto.VinculoDetalhadoDto;
 import br.com.coletivos.bond.repository.VinculoRepository;
 import br.com.coletivos.core.security.jwt.service.JwtService;
-import br.com.coletivos.group.repository.GrupoRepository;
 import br.com.coletivos.member.repository.MembroRepository;
-import br.com.coletivos.paper.model.Paper;
 import br.com.coletivos.permission.model.Permissao;
+import br.com.coletivos.permission.repository.PermissaoRepository;
 import br.com.coletivos.term.repository.VigenciaRepository;
 
 import java.util.List;
@@ -32,16 +30,19 @@ public class AuthService {
   private final FiliacaoRepository filiacaoRepository;
   private final VinculoRepository vinculoRepository;
   private final VigenciaRepository vigenciaRepository;
+  private final PermissaoRepository permissaoRepository;
 
   public AuthService(AuthenticationManager authenticationManager, JwtService jwtService,
     MembroRepository membroRepository, FiliacaoRepository filiacaoRepository,
-    VinculoRepository vinculoRepository, VigenciaRepository vigenciaRepository) {
+    VinculoRepository vinculoRepository, VigenciaRepository vigenciaRepository,
+    PermissaoRepository permissaoRepository) {
     this.authenticationManager = authenticationManager;
     this.jwtService = jwtService;
     this.membroRepository = membroRepository;
     this.filiacaoRepository = filiacaoRepository;
     this.vinculoRepository = vinculoRepository;
     this.vigenciaRepository = vigenciaRepository;
+    this.permissaoRepository = permissaoRepository;
   }
 
   public TokenResponseDto autenticar(LoginRequestDto dto) {
@@ -78,11 +79,9 @@ public class AuthService {
           .distinct()
           .toList();
 
-        List<String> permissoes = vigencias.stream()
-          .map(vig -> vig.getPapel())
-          .distinct()
-          .flatMap(papel -> papel.getPapelPermissoes().stream())
-          .map(pp -> pp.getPermissao().getNome())
+        List<String> permissoes = permissaoRepository.buscarPermissoesPorVinculoId(v.getId())
+          .stream()
+          .map(Permissao::getNome)
           .distinct()
           .toList();
 
@@ -97,12 +96,22 @@ public class AuthService {
         );
       })
       .toList();
+    
+    var membroLogadoDto = new MembroLogadoDto(
+      membro.getMembroId(),
+      membro.getNome(),
+      membro.getEmail(),
+      membro.getMatricula(),
+      filiacoes,
+      vinculos
+    );
 
     return new TokenResponseDto(
       accessToken, 
       refreshToken, 
       "Bearer", 
-      membroLogadoDto);
+      membroLogadoDto
+    );
   }
 
   public TokenResponseDto refreshToken(RefreshRequestDto dto) {
@@ -119,40 +128,59 @@ public class AuthService {
     var novoAccessToken = jwtService.gerarToken(userDetails);
     var novoRefreshToken = jwtService.gerarRefreshToken(userDetails);
 
-    var gruposDto = grupoRepository.buscarGruposPorMembroId(membro.getMembroId())
-        .stream()
-        .map(g -> (GrupoResumoDto) new GrupoResumoDto(
-            g.getId(),
-            g.getNome(),
-            g.getColetivo().getId(),
-            g.getColetivo().getNome()
-        ))
-        .toList();
-    
-    var papeisDto = vigenciaRepository.buscarPapeisPorMembroId(membro.getMembroId())
-        .stream()
-        .map(Paper::getNome)
-        .toList();
-    
-    var permissoesDto = vigenciaRepository.buscarPermissoesPorMembroId(membro.getMembroId())
-        .stream()
-        .map(Permissao::getNome)
-        .toList();
+    // Mapeia as filiações da mesma forma que no autenticar
+    var filiacoes = filiacaoRepository.findByMembroId(membro.getMembroId())
+      .stream()
+      .map(f -> new FiliacaoResumoDto(
+        f.getColetivo().getId(),
+        f.getColetivo().getNome(),
+        f.getStatusAtivoInativo().name()
+      ))
+      .toList();
+
+    // Mapeia os vínculos detalhados da mesma forma que no autenticar
+    var vinculos = vinculoRepository.findByMembroIdCustom(membro.getMembroId())
+      .stream()
+      .map(v -> {
+        var vigencias = vigenciaRepository.findByVinculoId(v.getId());
+
+        List<String> papeis = vigencias.stream()
+          .map(vig -> vig.getPapel().getNome())
+          .distinct()
+          .toList();
+
+        List<String> permissoes = permissaoRepository.buscarPermissoesPorVinculoId(v.getId())
+          .stream()
+          .map(Permissao::getNome)
+          .distinct()
+          .toList();
+
+        return new VinculoDetalhadoDto(
+          v.getId(),
+          v.getGrupo().getId(),
+          v.getGrupo().getNome(),
+          v.getGrupo().getColetivo().getId(),
+          v.getGrupo().getColetivo().getNome(),
+          papeis,
+          permissoes
+        );
+      })
+      .toList();
 
     var membroLogadoDto = new MembroLogadoDto(
-        membro.getMembroId(),
-        membro.getNome(),
-        membro.getEmail(),
-        membro.getMatricula(),
-        gruposDto,
-        papeisDto,
-        permissoesDto
+      membro.getMembroId(),
+      membro.getNome(),
+      membro.getEmail(),
+      membro.getMatricula(),
+      filiacoes,
+      vinculos
     );
 
     return new TokenResponseDto(
       novoAccessToken, 
       novoRefreshToken, 
       "Bearer", 
-      membroLogadoDto);
+      membroLogadoDto
+    );
   }
 }
