@@ -21,7 +21,7 @@ import jakarta.validation.Valid;
 
 @RestController 
 @RequestMapping("/api/eventos/artisticos")
-@Tag(name = "Eventos (Artísticos)", description = "Endpoints para gerenciamento de eventos artísticos")
+@Tag(name = "Eventos", description = "Endpoints para gerenciamento do módulo de eventos")
 public class ArtisticoController {
   private final ArtisticoService artisticoService;
 

@@ -21,7 +21,7 @@ import jakarta.validation.Valid;
 
 @RestController 
 @RequestMapping ("/api/eventos/competicoes")
-@Tag(name = "Eventos (Competições)", description = "Endpoints para gerenciamento de competições e rankings")
+@Tag(name = "Eventos", description = "Endpoints para gerenciamento do módulo de eventos")
 public class CompeticaoController {
   private final CompeticaoService competicaoService;
 

@@ -21,7 +21,7 @@ import jakarta.validation.Valid;
 
 @RestController 
 @RequestMapping("/api/eventos/acoes-sociais")
-@Tag(name = "Eventos (Ações Sociais)", description = "Endpoints para gerenciamento de eventos de ação social")
+@Tag(name = "Eventos", description = "Endpoints para gerenciamento do módulo de eventos")
 public class AcaoSocialController {
   private final AcaoSocialService acaoSocialService;
 

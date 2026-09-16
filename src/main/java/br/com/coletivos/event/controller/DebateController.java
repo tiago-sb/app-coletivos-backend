@@ -21,7 +21,7 @@ import jakarta.validation.Valid;
 
 @RestController 
 @RequestMapping("/api/eventos/debates")
-@Tag(name = "Eventos (Debates)", description = "Endpoints para gerenciamento de debates e debatentes")
+@Tag(name = "Eventos", description = "Endpoints para gerenciamento do módulo de eventos")
 public class DebateController {
   private final DebateService debateService;
 
