@@ -6,6 +6,7 @@ import br.com.coletivos.affiliation.repository.FiliacaoRepository;
 import br.com.coletivos.collective.service.ColetivoService;
 import br.com.coletivos.common.model.StatusAtivoInativo;
 import br.com.coletivos.member.repository.MembroRepository;
+import br.com.coletivos.affiliation.dto.FiliacaoResponseDto;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.UUID;
@@ -23,16 +24,25 @@ public class FiliacaoService {
     this.coletivoService = coletivoService;
   }
 
-  public List<Filiacao> listarTodas() {
-    return filiacaoRepository.findAll();
+  public List<FiliacaoResponseDto> listarTodas() {
+    return filiacaoRepository.findAll()
+        .stream()
+        .map(this::mapearParaDto)
+        .toList();
   }
 
-  public List<Filiacao> listarPorColetivo(UUID coletivoId) {
-    return filiacaoRepository.findByColetivoId(coletivoId);
+  public List<FiliacaoResponseDto> listarPorColetivo(UUID coletivoId) {
+    return filiacaoRepository.findByColetivoId(coletivoId)
+        .stream()
+        .map(this::mapearParaDto)
+        .toList();
   }
 
-  public List<Filiacao> listarPorMembro(UUID membroId) {
-    return filiacaoRepository.findByMembroId(membroId);
+  public List<FiliacaoResponseDto> listarPorMembro(UUID membroId) {
+    return filiacaoRepository.findByMembroId(membroId)
+        .stream()
+        .map(this::mapearParaDto)
+        .toList();
   }
 
   public Filiacao buscarPorId(UUID id) {
@@ -90,5 +100,18 @@ public class FiliacaoService {
     filiacao.setDataSaida(java.time.LocalDate.now());
     
     filiacaoRepository.save(filiacao);
+  }
+
+  private FiliacaoResponseDto mapearParaDto(Filiacao f) {
+    return new FiliacaoResponseDto(
+        f.getId(),
+        f.getMembro() != null ? f.getMembro().getMembroId() : null,
+        f.getMembro() != null ? f.getMembro().getNome() : null,
+        f.getColetivo() != null ? f.getColetivo().getId() : null,
+        f.getColetivo() != null ? f.getColetivo().getNome() : null,
+        f.getDataEntrada(),
+        f.getDataSaida(),
+        f.getStatusAtivoInativo()
+    );
   }
 }

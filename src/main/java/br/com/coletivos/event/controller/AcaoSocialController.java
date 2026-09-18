@@ -9,13 +9,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import br.com.coletivos.event.dto.AtualizarAcaoSocialDto;
 import br.com.coletivos.event.dto.CriarAcaoSocialDto;
 import br.com.coletivos.event.model.AcaoSocial;
 import br.com.coletivos.event.service.AcaoSocialService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 

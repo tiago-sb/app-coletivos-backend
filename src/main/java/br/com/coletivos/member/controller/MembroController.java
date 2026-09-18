@@ -15,8 +15,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.coletivos.member.dto.MembroResponseDto;
 import br.com.coletivos.member.model.Membro;
 import br.com.coletivos.member.service.MembroService;
+import br.com.coletivos.member.dto.AtualizarMembroDto;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -46,7 +49,7 @@ public class MembroController {
   @GetMapping
   @Operation(summary = "Listar todos os membros", description = "Retorna uma lista com todos os membros cadastrados.")
   @ApiResponse(responseCode = "200", description = "Lista retornada com sucesso")
-  public ResponseEntity<List<Membro>> listarTodos() {
+  public ResponseEntity<List<MembroResponseDto>> listarTodos() {
     return ResponseEntity.ok(membroService.listarTodos());
   }
 
@@ -56,7 +59,7 @@ public class MembroController {
     @ApiResponse(responseCode = "200", description = "Membro encontrado"),
     @ApiResponse(responseCode = "404", description = "Membro não encontrado")
   })
-  public ResponseEntity<Membro> buscarPorId(@PathVariable UUID id) {
+  public ResponseEntity<MembroResponseDto> buscarPorId(@PathVariable UUID id) {
     return ResponseEntity.ok(membroService.buscarPorId(id));
   }
 
@@ -89,8 +92,8 @@ public class MembroController {
     @ApiResponse(responseCode = "400", description = "Requisição inválida"),
     @ApiResponse(responseCode = "404", description = "Membro não encontrado")
   })
-  public ResponseEntity<Membro> atualizar(@PathVariable UUID id, @RequestBody Membro membro) {
-    Membro membroAtualizado = membroService.atualizar(id, membro);
+  public ResponseEntity<MembroResponseDto> atualizar(@PathVariable UUID id, @RequestBody AtualizarMembroDto membro) {
+    var membroAtualizado = membroService.atualizar(id, membro);
     return ResponseEntity.ok(membroAtualizado);
   }
 }

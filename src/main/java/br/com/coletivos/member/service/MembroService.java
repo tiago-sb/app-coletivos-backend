@@ -9,6 +9,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import br.com.coletivos.common.model.StatusAtivoInativo;
 import br.com.coletivos.member.model.Membro;
 import br.com.coletivos.member.repository.MembroRepository;
+import br.com.coletivos.member.dto.MembroResponseDto;
+import br.com.coletivos.member.dto.AtualizarMembroDto;
 
 @Service
 public class MembroService {
@@ -33,13 +35,32 @@ public class MembroService {
     return membroRepository.save(membro);
   }
 
-  public List<Membro> listarTodos() {
-    return membroRepository.findAll();
+  public List<MembroResponseDto> listarTodos() {
+    return membroRepository.findAll()
+      .stream()
+      .map(m -> new MembroResponseDto(
+        m.getMembroId(),
+        m.getNome(),
+        m.getMatricula(),
+        m.getCpf(),
+        m.getEmail(),
+        m.getStatusAtivoInativo()
+      ))
+      .toList();
   }
 
-  public Membro buscarPorId(UUID id) {
-    return membroRepository.findById(id)
-        .orElseThrow(() -> new RuntimeException("Membro não encontrado"));
+  public MembroResponseDto buscarPorId(UUID id) {
+    Membro membro = membroRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Membro não encontrado com ID: " + id));
+
+    return new MembroResponseDto(
+        membro.getMembroId(),
+        membro.getNome(),
+        membro.getMatricula(),
+        membro.getCpf(),
+        membro.getEmail(),
+        membro.getStatusAtivoInativo()
+    );
   }
 
   public void deletar(UUID id) {
@@ -47,26 +68,37 @@ public class MembroService {
   }
 
   public void desativar(UUID id) {
-    var membro = buscarPorId(id);
+    Membro membro = membroRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Membro não encontrado com ID: " + id));
+
     membro.setStatusAtivoInativo(StatusAtivoInativo.INATIVO);
-    
     membroRepository.save(membro);
   }
 
-  public Membro atualizar(UUID id, Membro membroAtualizado) {
-    var membroExistente = buscarPorId(id);
+  public MembroResponseDto atualizar(UUID id, AtualizarMembroDto membroAtualizado) {
+    var membroExistente = membroRepository.findById(id)
+      .orElseThrow(() -> new RuntimeException("Membro não encontrado com ID: " + id));
     
-    membroExistente.setNome(membroAtualizado.getNome());
-    membroExistente.setMatricula(membroAtualizado.getMatricula());
-    membroExistente.setCpf(membroAtualizado.getCpf());
-    membroExistente.setEmail(membroAtualizado.getEmail());
-    membroExistente.setStatusAtivoInativo(membroAtualizado.getStatusAtivoInativo());
+    membroExistente.setNome(membroAtualizado.nome());
+    membroExistente.setMatricula(membroAtualizado.matricula());
+    membroExistente.setCpf(membroAtualizado.cpf());
+    membroExistente.setEmail(membroAtualizado.email());
+    membroExistente.setStatusAtivoInativo(membroAtualizado.statusAtivoInativo());
 
     // Atualiza e criptografa a senha apenas se uma nova senha foi enviada
-    if (membroAtualizado.getSenha() != null && !membroAtualizado.getSenha().trim().isEmpty()) {
-        membroExistente.setSenha(passwordEncoder.encode(membroAtualizado.getSenha()));
+    if (membroAtualizado.senha() != null && !membroAtualizado.senha().trim().isEmpty()) {
+      membroExistente.setSenha(passwordEncoder.encode(membroAtualizado.senha()));
     }
 
-    return membroRepository.save(membroExistente);
+    Membro membroSalvo = membroRepository.save(membroExistente);
+    
+    return new MembroResponseDto(
+      membroSalvo.getMembroId(),
+      membroSalvo.getNome(),
+      membroSalvo.getMatricula(),
+      membroSalvo.getCpf(),
+      membroSalvo.getEmail(),
+      membroSalvo.getStatusAtivoInativo()
+    );
   }
 }

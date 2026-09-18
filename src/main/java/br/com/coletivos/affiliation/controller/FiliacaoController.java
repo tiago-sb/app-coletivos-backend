@@ -10,6 +10,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import br.com.coletivos.affiliation.dto.FiliacaoResponseDto;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -25,19 +27,19 @@ public class FiliacaoController {
 
   @GetMapping
   @Operation(summary = "Listar todas as filiações", description = "Retorna uma lista contendo todas as filiações cadastradas.")
-  public ResponseEntity<List<Filiacao>> listar() {
+  public ResponseEntity<List<FiliacaoResponseDto>> listar() {
     return ResponseEntity.ok(filiacaoService.listarTodas());
   }
 
   @GetMapping("/coletivo/{coletivoId}")
   @Operation(summary = "Listar filiações por coletivo", description = "Retorna todas as filiações vinculadas a um coletivo específico.")
-  public ResponseEntity<List<Filiacao>> listarPorColetivo(@PathVariable UUID coletivoId) {
+  public ResponseEntity<List<FiliacaoResponseDto>> listarPorColetivo(@PathVariable UUID coletivoId) {
     return ResponseEntity.ok(filiacaoService.listarPorColetivo(coletivoId));
   }
 
   @GetMapping("/membro/{membroId}")
   @Operation(summary = "Listar filiações por membro", description = "Retorna todas as filiações de um membro específico.")
-  public ResponseEntity<List<Filiacao>> listarPorMembro(@PathVariable UUID membroId) {
+  public ResponseEntity<List<FiliacaoResponseDto>> listarPorMembro(@PathVariable UUID membroId) {
     return ResponseEntity.ok(filiacaoService.listarPorMembro(membroId));
   }
 

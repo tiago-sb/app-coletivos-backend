@@ -50,42 +50,42 @@ public class EventController {
     return ResponseEntity.ok(eventos);
   }
 
-    @GetMapping("/{id}")
-    @Operation(summary = "Buscar evento por ID", description = "Retorna os detalhes de um evento específico pelo seu identificador único.")
-    @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Evento encontrado"),
-        @ApiResponse(responseCode = "404", description = "Evento não encontrado")
-    })
-    public ResponseEntity<EventResponseDto> buscarPorId(
-            @Parameter(description = "UUID do evento", required = true) @PathVariable UUID id) {
-      var e = eventService.buscarPorId(id);
-      var dto = new EventResponseDto(
-              e.getId(),
-              e.getNome(),
-              e.getDescricao(),
-              e.getLocalizacao(),
-              e.getDataInicio(),
-              e.getDataFim(),
-              e.getHoraInicio(),
-              e.getHoraFim(),
-              e.getLinkExterno(),
-              e.getQuantidadeInscricoes(),
-              e.getVisibilidadePublico(),
-              e.getStatusExecucao(),
-              e.getClass().getSimpleName()
-      );
-      return ResponseEntity.ok(dto);
-    }
-
-    @DeleteMapping("/{id}")
-    @Operation(summary = "Deletar evento", description = "Realiza a exclusão (ou inativação) do evento pelo ID informado.")
-    @ApiResponses(value = {
-      @ApiResponse(responseCode = "204", description = "Evento deletado com sucesso"),
+  @GetMapping("/{id}")
+  @Operation(summary = "Buscar evento por ID", description = "Retorna os detalhes de um evento específico pelo seu identificador único.")
+  @ApiResponses(value = {
+      @ApiResponse(responseCode = "200", description = "Evento encontrado"),
       @ApiResponse(responseCode = "404", description = "Evento não encontrado")
-    })
-    public ResponseEntity<Void> deletar(
-            @Parameter(description = "UUID do evento a ser deletado", required = true) @PathVariable UUID id) {
-      eventService.deletar(id);
-      return ResponseEntity.noContent().build();
-    }
+  })
+  public ResponseEntity<EventResponseDto> buscarPorId(
+          @Parameter(description = "UUID do evento", required = true) @PathVariable UUID id) {
+    var e = eventService.buscarPorId(id);
+    var dto = new EventResponseDto(
+            e.getId(),
+            e.getNome(),
+            e.getDescricao(),
+            e.getLocalizacao(),
+            e.getDataInicio(),
+            e.getDataFim(),
+            e.getHoraInicio(),
+            e.getHoraFim(),
+            e.getLinkExterno(),
+            e.getQuantidadeInscricoes(),
+            e.getVisibilidadePublico(),
+            e.getStatusExecucao(),
+            e.getClass().getSimpleName()
+    );
+    return ResponseEntity.ok(dto);
+  }
+
+  @DeleteMapping("/{id}")
+  @Operation(summary = "Deletar evento", description = "Realiza a exclusão (ou inativação) do evento pelo ID informado.")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "204", description = "Evento deletado com sucesso"),
+    @ApiResponse(responseCode = "404", description = "Evento não encontrado")
+  })
+  public ResponseEntity<Void> deletar(
+          @Parameter(description = "UUID do evento a ser deletado", required = true) @PathVariable UUID id) {
+    eventService.deletar(id);
+    return ResponseEntity.noContent().build();
+  }
 }

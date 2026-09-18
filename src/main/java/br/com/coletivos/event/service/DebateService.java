@@ -26,21 +26,21 @@ public class DebateService {
   @Transactional
   public Debate criar(CriarDebateDto dto) {
     var debate = Debate.builder()
-      .nome(dto.nome())
-      .descricao(dto.descricao())
-      .localizacao(dto.localizacao())
-      .dataInicio(dto.dataInicio())
-      .dataFim(dto.dataFim())
-      .horaInicio(dto.horaInicio())
-      .horaFim(dto.horaFim())
-      .linkExterno(dto.linkExterno())
-      .quantidadeInscricoes(dto.quantidadeInscricoes())
-      .visibilidadePublico(dto.visibilidadePublico())
-      .statusExecucao(dto.statusExecucao())
+      .nome(dto.getNome())
+      .descricao(dto.getDescricao())
+      .localizacao(dto.getLocalizacao())
+      .dataInicio(dto.getDataInicio())
+      .dataFim(dto.getDataFim())
+      .horaInicio(dto.getHoraInicio())
+      .horaFim(dto.getHoraFim())
+      .linkExterno(dto.getLinkExterno())
+      .quantidadeInscricoes(dto.getQuantidadeInscricoes())
+      .visibilidadePublico(dto.getVisibilidadePublico())
+      .statusExecucao(dto.getStatusExecucao())
       .build();
 
-    if (dto.debatentes() != null) {
-      var listaDebatentes = dto.debatentes().stream().map(dDto -> {
+    if (dto.getDebatentes() != null) {
+      var listaDebatentes = dto.getDebatentes().stream().map(dDto -> {
           var debatenteBuilder = Debatente.builder()
             .debate(debate)
             .nomeDebatenteExterno(dDto.nomeDebatenteExterno());
