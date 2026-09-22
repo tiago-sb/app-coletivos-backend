@@ -53,6 +53,7 @@ public class RateLimitInterceptor implements HandlerInterceptor {
 
   private Bucket createNewBucket() {
     // Nossa regra de negócio
+    
     // Permitir no máximo 20 requisições por minuto por IP
     //  com reabastecimento do usando estratégia greedy
     Bandwidth limit = Bandwidth
