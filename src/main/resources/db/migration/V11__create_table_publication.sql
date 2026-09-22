@@ -4,7 +4,6 @@ CREATE TABLE publicacao (
   coletivo_id UUID NOT NULL,
   titulo VARCHAR(255) NOT NULL,
   conteudo TEXT,
-  tipo_publicacao VARCHAR(50),
   status_publicacao VARCHAR(50),
   visibilidade_publico VARCHAR(50),
   CONSTRAINT fk_publicacao_evento FOREIGN KEY (evento_id) REFERENCES evento (id),
