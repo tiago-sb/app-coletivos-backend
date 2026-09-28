@@ -1,0 +1,7 @@
+CREATE TABLE denuncia (
+  id UUID PRIMARY KEY,
+  titulo VARCHAR(255) NOT NULL,
+  conteudo TEXT NOT NULL,
+  data TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+  status_ativo_inativo VARCHAR(50) NOT NULL
+);
