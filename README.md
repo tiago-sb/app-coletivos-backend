@@ -45,4 +45,32 @@ src/main/java/br/com/coletivos/
 ├── permission/                         # Módulo de permissões de papeis de membros
 ├── collective/                         # Módulo do gerenciamento da entidade coletivo
 ├── group/                              # Módulo do gerenciamento dos grupos dentro de coletivos
+├── event/                              # Módulo do gerenciamento dos eventos
+│   ├── debate/                         # Módulo do gerenciamento dos debates, um tipo de evento
+│   ├── artistic/                       # Módulo do gerenciamento dos eventos artísticos, um tipo de evento
+│   ├── social/                         # Módulo do gerenciamento dos eventos sociais, um tipo de evento
+│   ├── competition/                    # Módulo do gerenciamento das competições, um tipo de evento
+│   │   ├── ranking/                    # Módulo do gerenciamento dos rankings dos competidores nos eventos
+├── publication/                        # Módulo para gerenciamento das publicações dentro do sistema
+│   ├── article/                        # Módulo para gerenciamento das Publicações do tipo: Artigos
+│   ├── image/                          # Módulo para gerenciamento das Publicações do tipo: Imagens gerais
+│   ├── photo/                          # Módulo para gerenciamento das Publicações do tipo: Fotografias
+│   ├── ata/                            # Módulo para gerenciamento das Publicações do tipo: Reuniões / Atas
+│   └── report/                         # Módulo para gerenciamento das Publicações do tipo: Relatórios
+├── enrollment/                         # Módulo de gerenciamento de inscrições em eventos
+├── agenda/                             # Módulo de gerenciamento de agendas 
+│   └── reserve/                        # Módulo de gerenciamento de Reservas de horários ou espaços na agenda
+├── timeline/                           # Módulo de gerenciamento das linhas do tempo
+│   └── history/                        # Módulo de gerenciamento das histórias pertencentes as linhas do tempo
+├── complaint/                          # Módulo de gerenciamento de denúncias anônimas
+└── palette/                            # Módulo de gerenciamento das paletas de design
+    └── color/                          # Módulo de gerenciamento de cores isoladas ou pertencentes a paletas
 ```
+
+Padrão de Papeis e Coletivos
+
+Papel:
+NOME_CARGO. Exemplo: DIRETOR_MARATONA
+
+Permissão:
+NOME_CARGO:AÇÃO. Exemplo: DIRETOR_MARATONA: CRIAR
