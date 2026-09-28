@@ -40,6 +40,7 @@ public class SecurityConfig {
 					"/api/auth/refresh",
 					"/api/membros",
 					"/api/enrollment/externos",
+					"/api/complaint",
 					"/api/teste/publico",
 					"/api/hello-world/publico",
 					"/swagger-ui/**",
