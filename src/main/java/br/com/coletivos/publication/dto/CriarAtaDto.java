@@ -12,7 +12,7 @@ import java.util.UUID;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record CriarAtaDto(
+public record CriarAtaDto( 
   @NotBlank(message = "O título é obrigatório") String titulo,
   String conteudo,
   @NotNull(message = "O ID do coletivo é obrigatório") UUID coletivoId,
