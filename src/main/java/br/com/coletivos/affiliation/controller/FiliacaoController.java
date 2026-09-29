@@ -3,15 +3,19 @@ package br.com.coletivos.affiliation.controller;
 import br.com.coletivos.affiliation.dto.FiliacaoDto;
 import br.com.coletivos.affiliation.model.Filiacao;
 import br.com.coletivos.affiliation.service.FiliacaoService;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import br.com.coletivos.affiliation.dto.FiliacaoResponseDto;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -75,5 +79,26 @@ public class FiliacaoController {
   public ResponseEntity<Void> inativar(@PathVariable UUID id) {
     filiacaoService.inativar(id);
     return ResponseEntity.noContent().build();
+  }
+
+  @GetMapping("/intervalo")
+  @Operation(summary = "Listar filiações ativas por intervalo de datas", description = "Retorna as filiações ativas por um período.")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Filiações do período retornadas com sucesso"),
+    @ApiResponse(responseCode = "400", description = "Parâmetros de data ausentes ou inválidos")
+  })
+  public ResponseEntity<List<FiliacaoResponseDto>> listarPorIntervalo(
+      @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
+      @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim) {
+    return ResponseEntity.ok(filiacaoService.listarAtivasPorIntervaloDataEntrada(inicio, fim));
+  }
+
+  @GetMapping("/vigentes")
+  @Operation(summary = "Listar filiações vigentes no intervalo", description = "Retorna as filiações ativas em uma janela de datas.")
+  @ApiResponse(responseCode = "200", description = "Filiações vigentes retornadas com sucesso")
+  public ResponseEntity<List<FiliacaoResponseDto>> listarVigentesNoIntervalo(
+      @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
+      @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim) {
+    return ResponseEntity.ok(filiacaoService.listarAtivasVigentesNoIntervalo(inicio, fim));
   }
 }
