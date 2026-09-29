@@ -98,10 +98,9 @@ public class FluxoCaixaController {
     return ResponseEntity.noContent().build();
   }
   
-  @PatchMapping("/{id}/desativar")
+  @PatchMapping("/{id}/ativar")
   @Operation(summary = "Ativar movimentação", description = "Altera o status do lançamento financeiro para ATIVO.")
   @ApiResponses(value = {
-    @ApiResponse(responseCode = "204", description = "Movimentação desativada com sucesso"),
     @ApiResponse(responseCode = "404", description = "Movimentação não encontrada")
   })
   public ResponseEntity<Void> ativar(@PathVariable UUID id) {
