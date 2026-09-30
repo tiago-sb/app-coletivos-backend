@@ -48,6 +48,8 @@ public class InscricaoService {
       throw new IllegalArgumentException("Membro já está inscrito neste evento.");
     }
 
+    validarConflitoHorarioMembro(membroId, evento);
+
     var membro = membroRepository.findById(membroId)
       .orElseThrow(() -> new IllegalArgumentException("Membro não encontrado com ID: " + membroId));
 
@@ -57,6 +59,7 @@ public class InscricaoService {
     inscricao.setDataInscricao(LocalDateTime.now());
 
     var salva = inscricaoRepository.save(inscricao);
+    
     return fromEntity(salva);
   }
 
@@ -70,6 +73,8 @@ public class InscricaoService {
       throw new IllegalArgumentException("Este CPF já está inscrito neste evento.");
     }
 
+    validarConflitoHorarioExterno(dto.cpf(), evento);
+
     var inscreve = inscreveRepository.findByCpf(dto.cpf())
         .orElseGet(() -> {
           var novo = new Inscreve();
@@ -77,6 +82,7 @@ public class InscricaoService {
           novo.setNome(dto.nome());
           novo.setCpf(dto.cpf());
           novo.setMatricula(dto.matricula());
+          
           return inscreveRepository.save(novo);
         });
 
@@ -86,6 +92,7 @@ public class InscricaoService {
     inscricao.setDataInscricao(LocalDateTime.now());
 
     var salva = inscricaoRepository.save(inscricao);
+    
     return fromEntity(salva);
   }
 
@@ -124,6 +131,44 @@ public class InscricaoService {
     long totalInscritos = inscricaoRepository.countByEventoId(eventoId);
     
     return totalInscritos >= evento.getQuantidadeInscricoes();
+  }
+
+  private void validarConflitoHorarioMembro(UUID membroId, Event novoEvento) {
+    if (novoEvento.getDataInicio() != null && novoEvento.getDataFim() != null
+        && novoEvento.getHoraInicio() != null && novoEvento.getHoraFim() != null) {
+
+      boolean conflito = inscricaoRepository.existeConflitoHorarioMembro(
+        membroId,
+        novoEvento.getId(),
+        novoEvento.getDataInicio(),
+        novoEvento.getDataFim(),
+        novoEvento.getHoraInicio(),
+        novoEvento.getHoraFim()
+      );
+
+      if (conflito) {
+        throw new IllegalStateException("Conflito de horário: Você já possui uma inscrição confirmada em outro evento que coincide com este horário.");
+      }
+    }
+  }
+
+  private void validarConflitoHorarioExterno(String cpf, Event novoEvento) {
+    if (novoEvento.getDataInicio() != null && novoEvento.getDataFim() != null
+        && novoEvento.getHoraInicio() != null && novoEvento.getHoraFim() != null) {
+
+      boolean conflito = inscricaoRepository.existeConflitoHorarioExterno(
+        cpf,
+        novoEvento.getId(),
+        novoEvento.getDataInicio(),
+        novoEvento.getDataFim(),
+        novoEvento.getHoraInicio(),
+        novoEvento.getHoraFim()
+      );
+
+      if (conflito) {
+        throw new IllegalStateException("Conflito de horário: Este CPF já possui uma inscrição confirmada em outro evento que coincide com este horário.");
+      }
+    }
   }
 
   private void validarLimiteInscricoes(UUID eventoId) {
