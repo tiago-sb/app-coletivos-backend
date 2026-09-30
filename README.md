@@ -50,12 +50,17 @@ src/main/java/br/com/coletivos/
 │   ├── artistic/                       # Módulo do gerenciamento dos eventos artísticos, um tipo de evento
 │   ├── social/                         # Módulo do gerenciamento dos eventos sociais, um tipo de evento
 │   ├── competition/                    # Módulo do gerenciamento das competições, um tipo de evento
-│   │   ├── ranking/                    # Módulo do gerenciamento dos rankings dos competidores nos eventos
+│   │   └── ranking/                    # Módulo do gerenciamento dos rankings dos competidores nos eventos
+│   ├── academico/                      # Módulo do gerenciamento dos eventos academicos
+│   ├── extensao/                       # Módulo do gerenciamento dos eventos de extensão
+│   └── composto/                       # Módulo do gerenciamento dos eventos compostos
 ├── publication/                        # Módulo para gerenciamento das publicações dentro do sistema
 │   ├── article/                        # Módulo para gerenciamento das Publicações do tipo: Artigos
 │   ├── image/                          # Módulo para gerenciamento das Publicações do tipo: Imagens gerais
 │   ├── photo/                          # Módulo para gerenciamento das Publicações do tipo: Fotografias
 │   ├── ata/                            # Módulo para gerenciamento das Publicações do tipo: Reuniões / Atas
+│   ├── blog/                           # Módulo para gerenciamento das Publicações do tipo: Blog
+│   │   └── comentario/                 # Módulo para gerenciamento dos comentários em postagens no Blog
 │   └── report/                         # Módulo para gerenciamento das Publicações do tipo: Relatórios
 ├── enrollment/                         # Módulo de gerenciamento de inscrições em eventos
 ├── agenda/                             # Módulo de gerenciamento de agendas 
