@@ -9,11 +9,13 @@ import br.com.coletivos.cash.repository.FluxoCaixaComprovanteRepository;
 import br.com.coletivos.cash.repository.FluxoCaixaRepository;
 
 import br.com.coletivos.cash.dto.FluxoCaixaComprovanteRequestDto;
+import org.springframework.stereotype.Service;
 
 import br.com.coletivos.common.model.StatusAtivoInativo;
 
 import jakarta.transaction.Transactional;
 
+@Service
 public class FluxoCaixaComprovanteService {
   private final FluxoCaixaComprovanteRepository comprovanteRepository;
   private final FluxoCaixaRepository fluxoCaixaRepository;

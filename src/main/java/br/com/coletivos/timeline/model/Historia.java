@@ -36,7 +36,7 @@ public class Historia {
   @JoinColumn(name = "linha_temporal_id", nullable = false)
   private LinhaTemporal linhaTemporal;
 
-  @Column(nullable = false)
+  @Column(nullable = false) 
   private String nome;
 
   @Column(columnDefinition = "TEXT")
