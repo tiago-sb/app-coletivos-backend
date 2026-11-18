@@ -42,7 +42,6 @@ public class EventoCompostoService {
     }
 
     var composto = EventoComposto.builder()
-        .id(UUID.randomUUID())
         .nome(dto.nome())
         .descricao(dto.descricao())
         .localizacao(dto.localizacao())
@@ -58,9 +57,10 @@ public class EventoCompostoService {
         .subeventos(new ArrayList<>())
         .build();
 
-    vincularSubeventos(composto, dto);
-
     var salvo = eventoCompostoRepository.save(composto);
+    vincularSubeventos(salvo, dto);
+    salvo = eventoCompostoRepository.save(salvo);
+
     return fromEntity(salvo, 0);
   }
 
