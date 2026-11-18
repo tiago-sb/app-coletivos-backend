@@ -8,7 +8,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -22,7 +21,7 @@ public record FluxoCaixaRequestDto(
   @NotNull(message = "O tipo de movimentação é obrigatório")
   TipoMovimentacao tipo,
 
-  @NotBlank(message = "A categoria é obrigatória")
+  @NotNull(message = "A categoria é obrigatória")
   CategoriaMovimentacao categoria,
 
   String descricao,
