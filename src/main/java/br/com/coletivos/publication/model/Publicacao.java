@@ -23,6 +23,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
@@ -58,6 +59,7 @@ public abstract class Publicacao {
   @Column(columnDefinition = "TEXT")
   private String conteudo;
 
+  @Builder.Default
   @OneToMany(mappedBy = "publicacao", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<MembroPublicacao> autores = new ArrayList<>();
 
