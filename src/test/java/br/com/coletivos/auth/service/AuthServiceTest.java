@@ -71,7 +71,7 @@ class AuthServiceTest {
   @Test
   @DisplayName("TU01 - Autenticação realizada com sucesso")
   void deveAutenticarMembroComSucessoQuandoCredenciaisForemValidas() {
-    // UUIDs necessários
+    // valores mockados de forma aleatória
     UUID membroId = UUID.randomUUID();
     UUID coletivoId = UUID.randomUUID();
     UUID grupoId = UUID.randomUUID();
@@ -171,6 +171,7 @@ class AuthServiceTest {
   @Test
   @DisplayName("TU03 - Renovação dos tokens com sucesso")
   void deveRenovarTokensComSucessoUtilizandoRefreshTokenValido() {
+    // valores mockados de forma aleatória
     UUID membroId = UUID.randomUUID();
 
     String refreshTokenAntigo = "refresh_token_antigo";
