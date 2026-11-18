@@ -22,6 +22,9 @@ Sendo estruturado como uma API RESTful completa, o sistema atende desde o contro
   <img src="https://img.shields.io/badge/Maven_3.9+-C71A36?style=for-the-badge&logo=apache-maven&logoColor=white" alt="Maven 3.9+" />
   <img src="https://img.shields.io/badge/OpenAPI_3.1.0-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="Swagger OpenAPI 3.1.0" />
   <img src="https://img.shields.io/badge/JWT_0.13.0-000000?style=for-the-badge&logo=JSON%20web%20tokens&logoColor=white" alt="JWT 0.13.0" />
+  <img src="https://img.shields.io/badge/Java_26-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 26" />
+  <img src="https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white" alt="JUnit 5" />
+  <img src="https://img.shields.io/badge/JaCoCo-EF7C00?style=for-the-badge&logo=codecov&logoColor=white" alt="JaCoCo" />
 </div>
 
 ---
@@ -56,9 +59,9 @@ src/main/java/br/com/coletivos/
 │   └── composto/                       # Módulo do gerenciamento dos eventos compostos
 ├── publication/                        # Módulo para gerenciamento das publicações dentro do sistema
 │   ├── article/                        # Módulo para gerenciamento das Publicações do tipo: Artigos
-│   ├── image/                          # Módulo para gerenciamento das Publicações do tipo: Imagens gerais
 │   ├── photo/                          # Módulo para gerenciamento das Publicações do tipo: Fotografias
 │   ├── ata/                            # Módulo para gerenciamento das Publicações do tipo: Reuniões / Atas
+│   ├── 
 │   ├── blog/                           # Módulo para gerenciamento das Publicações do tipo: Blog
 │   │   └── comentario/                 # Módulo para gerenciamento dos comentários em postagens no Blog
 │   └── report/                         # Módulo para gerenciamento das Publicações do tipo: Relatórios
@@ -71,11 +74,3 @@ src/main/java/br/com/coletivos/
 └── palette/                            # Módulo de gerenciamento das paletas de design
     └── color/                          # Módulo de gerenciamento de cores isoladas ou pertencentes a paletas
 ```
-
-Padrão de Papeis e Coletivos
-
-Papel:
-NOME_CARGO. Exemplo: DIRETOR_MARATONA
-
-Permissão:
-NOME_CARGO:AÇÃO. Exemplo: DIRETOR_MARATONA: CRIAR
